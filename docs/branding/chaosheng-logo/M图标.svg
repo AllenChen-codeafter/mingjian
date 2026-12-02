@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 945 570" role="img" aria-label="M icon">
+  <defs>
+    <linearGradient id="soda" gradientUnits="userSpaceOnUse" x1="807.5" y1="0" x2="137.5" y2="570">
+    <stop offset="0%" stop-color="#E7FF56"/>
+    <stop offset="32%" stop-color="#55F74C"/>
+    <stop offset="56%" stop-color="#22DEBD"/>
+    <stop offset="86%" stop-color="#AD52FF"/>
+    <stop offset="100%" stop-color="#AD52FF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#soda)" d="M0 570 117.58 18H261.58L210.88 256H202.88Q221.2 170 254.73 113.5Q288.27 57 336.34 28.5Q384.41 0 445.41 0H453.41Q515.41 0 550.84 28.5Q586.27 57 595.73 113.5Q605.2 170 586.88 256H544.88Q563.2 170 596.73 113.5Q630.27 57 678.34 28.5Q726.41 0 787.41 0H795.41Q857.41 0 893.84 28.5Q930.27 57 940.73 113.5Q951.2 170 932.88 256L866 570H684L751.95 251Q760.04 213 744.97 187.5Q729.9 162 691.9 162Q653.9 162 626.97 187.5Q600.04 213 591.52 253L524 570H342L409.95 251Q418.04 213 402.97 187.5Q387.9 162 349.9 162Q311.9 162 284.97 187.5Q258.04 213 249.52 253L182 570Z"/>
+</svg>

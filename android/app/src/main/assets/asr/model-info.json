@@ -1,0 +1,32 @@
+{
+  "repository": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16",
+  "source": "official-github-release-archive",
+  "selectedPath": "sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16/<file>",
+  "downloadedAt": "2026-11-28T16:16:28.707060+00:00",
+  "archiveSize": 458187351,
+  "archiveSha256": "2b7c63322b32e5e0f2526043a1103366119ca58dd615cd7105a37c01db9553d7",
+  "archiveHashBasis": "calculated from official HTTPS archive; release API digest unavailable",
+  "weightLicenseStatus": "unverified-commercial-release-blocker",
+  "files": [
+    {
+      "name": "encoder-epoch-99-avg-1.int8.onnx",
+      "size": 42980793,
+      "sha256": "db6f51551762e40e549166fe041ea3e45464370b595e9ad23f06478ec3794fbb"
+    },
+    {
+      "name": "decoder-epoch-99-avg-1.onnx",
+      "size": 13877276,
+      "sha256": "89be509a83175261695bdef5fd1c7b9ab1129a663d1284e7ba9f8507b21e0906"
+    },
+    {
+      "name": "joiner-epoch-99-avg-1.int8.onnx",
+      "size": 3228485,
+      "sha256": "bdda356d6f9b8c2d7cee9ee0e26075fa537490f7fd06520be408d287073667b9"
+    },
+    {
+      "name": "tokens.txt",
+      "size": 56317,
+      "sha256": "a8e0e4ec53810e433789b54a5c0134a7eaa2ffca595a6334d54c00da858841d3"
+    }
+  ]
+}

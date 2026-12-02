@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/punctuation-models/sherpa-onnx-online-punct-en-2024-08-06.tar.bz2",
+  "model": "sherpa-onnx-online-punct-en-2024-08-06",
+  "language": "en",
+  "runtime": "online-cnn-bilstm-int8",
+  "downloadedAt": "2026-11-28T22:47:55.096363+00:00",
+  "archiveSize": 30667839,
+  "archiveSha256": "9f5e5a72c7d2829635bd074fce92b6bbd5b78da8a52e7ad8ed1be933f366b99d",
+  "weightLicenseStatus": "unverified-commercial-release-blocker",
+  "files": [
+    {
+      "name": "model.int8.onnx",
+      "size": 7490500,
+      "sha256": "9d611f445fe4a46186080fe161be6059d87d72eb88d3a8cb00c1a06e83a6067e"
+    },
+    {
+      "name": "bpe.vocab",
+      "size": 149430,
+      "sha256": "e118b7ad88c54db562517df49e1cffd4836d166c34fb190fd311d7f34eb238f5"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "local-music-player",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/test/*.test.js",
+    "cap:add": "cap add android",
+    "cap:sync": "npm run build && cap sync android",
+    "android:build": "cd android && ./gradlew assembleDebug",
+    "android:lint": "cd android && ./gradlew lintDebug"
+  },
+  "dependencies": {
+    "@audio/decode-dsd": "^1.0.0",
+    "@capacitor/core": "^7.0.0",
+    "music-metadata-browser": "^2.5.11"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@types/node": "^24.0.0",
+    "fake-indexeddb": "^6.2.8",
+    "typescript": "^5.9.3",
+    "vite": "^6.1.0"
+  }
+}

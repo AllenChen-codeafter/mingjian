@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="337" height="190" viewBox="0 0 337 190" role="img" aria-labelledby="title desc">
+  <title id="title">鸣涧透明渐变 m 标志</title>
+  <desc id="desc">仅保留原图斜体小写 m 与紫青绿渐变，背景透明，用于 App 内部页首。</desc>
+  <defs>
+    <linearGradient id="mingjian-mark-gradient" x1="0" y1="0" x2="337" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B855F5"/>
+      <stop offset="0.32" stop-color="#7C7CF6"/>
+      <stop offset="0.55" stop-color="#24D6C7"/>
+      <stop offset="0.78" stop-color="#75E36A"/>
+      <stop offset="1" stop-color="#D1EF54"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mingjian-mark-gradient)" d="M0 190 L37 14 H95 L89 38 C108 14 131 0 159 0 C191 0 211 15 217 41 C239 14 263 0 291 0 C331 0 346 26 337 69 L312 190 H254 L276 79 C280 59 273 50 259 50 C237 50 217 67 212 92 L191 190 H133 L155 79 C159 59 152 50 138 50 C116 50 96 67 91 92 L70 190 Z"/>
+</svg>

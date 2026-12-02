@@ -1,0 +1,124 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+def releaseSigning = [
+    storeFile: System.getenv("MINGJIAN_RELEASE_STORE_FILE"),
+    storePassword: System.getenv("MINGJIAN_RELEASE_STORE_PASSWORD"),
+    keyAlias: System.getenv("MINGJIAN_RELEASE_KEY_ALIAS"),
+    keyPassword: System.getenv("MINGJIAN_RELEASE_KEY_PASSWORD"),
+]
+def hasReleaseSigning = releaseSigning.every { _, value -> value?.trim() }
+if (releaseSigning.any { _, value -> value?.trim() } && !hasReleaseSigning) {
+    throw new GradleException("Incomplete release signing: set all four MINGJIAN_RELEASE_* environment variables.")
+}
+
+def requestedAbis = (project.findProperty("MINGJIAN_ABIS") ?: "").toString()
+    .split(",").collect { it.trim() }.findAll { !it.isEmpty() }
+
+android {
+    namespace "com.dsh.musicplayer"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.dsh.musicplayer"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        if (requestedAbis) {
+            ndk { abiFilters.addAll(requestedAbis) }
+        }
+        versionCode 88
+        versionName "1.87"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix ".native"
+            versionNameSuffix "-native"
+        }
+        permissionTest {
+            initWith debug
+            debuggable false
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".native"
+            versionNameSuffix "-native"
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            applicationIdSuffix ".native"
+            versionNameSuffix "-native"
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation files('libs/sherpa-onnx-2.0.3.aar')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation "androidx.activity:activity-compose:1.9.3"
+    implementation "androidx.lifecycle:lifecycle-runtime-compose:2.8.7"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7"
+    implementation platform("androidx.compose:compose-bom:2024.12.01")
+    implementation "androidx.compose.ui:ui"
+    implementation "androidx.compose.ui:ui-tooling-preview"
+    implementation "androidx.compose.material3:material3"
+    implementation "androidx.compose.material:material-icons-extended"
+    implementation "androidx.media3:media3-exoplayer:1.5.1"
+    implementation "androidx.media3:media3-common:1.5.1"
+    implementation "androidx.media3:media3-session:1.5.1"
+    implementation "io.coil-kt:coil-compose:2.7.0"
+    implementation "sh.calvin.reorderable:reorderable:3.1.0"
+    debugImplementation "androidx.compose.ui:ui-tooling"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

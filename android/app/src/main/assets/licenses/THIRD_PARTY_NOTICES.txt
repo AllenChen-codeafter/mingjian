@@ -1,0 +1,40 @@
+鸣涧原生 1.87 第三方组件声明
+
+鸣涧潮生品牌字标
+来源：用户提供的《鸣涧潮生Logo交付包.zip》，字形基于 Noto Sans SC Black，已转换为矢量轮廓；APK 不额外打包字体文件。
+“音乐库”“网络电台”字标来源：用户提供的《音乐库与网络电台字标.zip》，同为 Noto Sans SC Black 矢量轮廓，透明背景；SVG/PNG 源文件保存在 docs/branding/wordmarks/。
+许可：SIL Open Font License 1.1，完整文本见 Noto-Sans-SC-OFL.txt；原始 SVG/PNG 与许可保存在 docs/branding/chaosheng-logo/。
+
+Reorderable 3.1.0
+项目：https://github.com/Calvin-LL/Reorderable
+版权：Copyright 2023 Calvin Liang。
+许可：Apache License 2.0，完整上游文本见 Reorderable-LICENSE.txt。
+用途：用于播放列表、主专辑库、歌手与我的电台原列表编辑模式的 LazyColumn 拖拽、拖动项保活和边缘自动滚动。
+
+FFmpeg 7.1.1（精简 LGPL 原生构建）
+项目：https://github.com/FFmpeg/FFmpeg
+源码版本：n7.1.1，https://github.com/FFmpeg/FFmpeg/archive/refs/tags/n7.1.1.tar.gz
+许可：GNU Lesser General Public License 2.1 or later；本次构建关闭 GPL 组件，未启用 --enable-gpl 或 --enable-nonfree。完整文本见 FFmpeg-LGPL-2.1.txt 与 FFmpeg-LICENSE.md。
+用途：仅启用 APE 解码、FLAC 编码、APE 解封装、FLAC 封装和 file 协议，生成应用私有的无损 FLAC 播放缓存；不用于下载、转码网络媒体或修改原文件。构建参数、交叉编译步骤和可重建源码位置见项目 tools/build_ape_transcoder_android.sh。APK 内为 lib/arm64-v8a/libape_transcoder.so，静态链接上述 FFmpeg 库。
+
+sherpa-onnx 2.0.3
+项目：https://github.com/k2-fsa/sherpa-onnx
+AAR：https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-2.0.3.aar
+AAR SHA-256：4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50
+许可：Apache License 2.0，完整文本见 sherpa-onnx-LICENSE.txt。
+
+ONNX Runtime（由上述 sherpa-onnx AAR 携带原生库）
+项目：https://github.com/microsoft/onnxruntime
+许可：MIT，完整文本见 onnxruntime-LICENSE.txt。
+AAR 内还可能包含其他上游原生依赖；正式商用发布前必须继续核对完整 SBOM、版权与 NOTICE，不能只凭本文件放行。
+
+本机识别模型
+名称：sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16
+来源：https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-bilingual-zh-en-2023-02-16
+1.13 测试候选包按用户要求将 encoder、decoder、joiner、tokens 四个必要文件随 APK 内置，通过 AssetManager 直接读取，不复制到应用私有存储。文件大小和 SHA-256 见 assets/asr/model-info.json。
+上游代码许可不自动等于模型权重许可。当前未找到明确的模型权重 LICENSE；内置分发不代表已获授权，商用前必须取得确认或更换许可明确的模型。
+
+英文在线标点模型
+名称：sherpa-onnx-online-punct-en-2024-08-06（CNN-BiLSTM int8）
+来源：https://github.com/k2-fsa/sherpa-onnx/releases/download/punctuation-models/sherpa-onnx-online-punct-en-2024-08-06.tar.bz2
+仅内置 model.int8.onnx 与 bpe.vocab，共 7,639,930 字节；只处理不含中文的英文完成段，不用于临时句或中文。文件大小和 SHA-256 见 assets/punct-en/model-info.json。模型权重许可同样未确认，商用前必须取得确认。

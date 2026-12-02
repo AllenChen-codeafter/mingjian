@@ -1,0 +1,16 @@
+version: v2
+title: 鸣涧潮生 · A01 开源粗斜版
+size: [1600, 900]
+customFonts:
+  - family: MiSans
+    src: "https://statics.kimi.ai/neo-design-static/p-font/MiSans.ttf"
+theme:
+  colors:
+    ink: "#050705"
+    canvas: "#F2F4F0"
+    lime: "#E7FF56"
+    green: "#55F74C"
+    aqua: "#22DEBD"
+    violet: "#AD52FF"
+pages:
+  - pages/A01.page
